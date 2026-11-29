@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文档预览器</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- 顶部工具栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-home" class="icon-btn" title="切换/浏览其他本地文件">
+            <span>📁</span>
+          </button>
+          <span id="ext-badge" class="ext-badge hidden">DOCX</span>
+          <span id="doc-title" class="doc-title" title="">文档预览器</span>
+        </div>
+
+        <div id="viewer-controls" class="topbar-center hidden">
+          <div class="page-jump" title="上下滚动浏览，或直接输入页码回车跳转">
+            <span class="page-prefix">第</span>
+            <input id="page-input" type="number" min="1" value="1" aria-label="页码" />
+            <span class="page-sep">/</span>
+            <span id="page-total">1</span>
+            <span class="page-prefix">页</span>
+          </div>
+
+          <span class="divider"></span>
+
+          <button id="btn-zoom-out" class="icon-btn" title="缩小 (Ctrl + 滚轮)">－</button>
+          <button id="btn-zoom-reset" class="zoom-label" title="点击适应宽度">适应</button>
+          <button id="btn-zoom-in" class="icon-btn" title="放大 (Ctrl + 滚轮)">＋</button>
+        </div>
+
+        <div id="viewer-actions" class="topbar-right hidden">
+          <button id="btn-toc" class="text-btn hidden" title="目录大纲">目录</button>
+          <button id="btn-text" class="text-btn" title="查看并复制当前页文字">纯文本</button>
+          <button id="btn-attach" class="primary-btn hidden" title="将当前页内容附带给 AI 提问">
+            附带此页给 AI
+          </button>
+          <button id="btn-external" class="text-btn" title="用本机 Word / WPS / 阅读器打开">
+            外部打开
+          </button>
+        </div>
+      </header>
+
+      <!-- 提示条 -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- 主内容区 -->
+      <main class="main-area">
+        <!-- 首页：路径输入 + 拖拽 + 最近打开 + 目录浏览 -->
+        <section id="home-view" class="home-view">
+          <div class="path-bar">
+            <input
+              id="path-input"
+              type="text"
+              placeholder="粘贴本地 .docx / .pdf / .pptx 完整路径并回车预览..."
+            />
+            <button id="btn-open-path" class="primary-btn">预览</button>
+          </div>
+
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-title">将 Word / PDF / PPT 文件拖放到此处，或点击选择</div>
+            <div class="drop-sub">支持 .docx · .doc · .pdf · .pptx · .ppt（全本地高保真连续滚动预览）</div>
+            <input
+              id="file-picker"
+              type="file"
+              accept=".pdf,.docx,.doc,.pptx,.ppt,.rtf"
+              class="hidden"
+            />
+          </div>
+
+          <div id="recent-section" class="panel-card hidden">
+            <div class="panel-header">最近打开</div>
+            <div id="recent-list" class="file-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header-row">
+              <span class="panel-header">浏览本地文档</span>
+              <div id="quick-dirs" class="quick-dirs"></div>
+            </div>
+            <div class="dir-bar">
+              <button id="btn-dir-up" class="text-btn" disabled>⬆ 上一级</button>
+              <span id="current-dir-label" class="current-dir">加载中...</span>
+            </div>
+            <div id="browser-list" class="file-list"></div>
+          </div>
+        </section>
+
+        <!-- 文档连续滚动预览区（WPS 风格） -->
+        <section id="viewer-view" class="viewer-view hidden">
+          <!-- 左侧目录抽屉 -->
+          <aside id="toc-drawer" class="side-drawer hidden">
+            <div class="drawer-header">
+              <span>文档目录</span>
+              <button id="btn-close-toc" class="icon-btn">✕</button>
+            </div>
+            <div id="toc-list" class="toc-list"></div>
+          </aside>
+
+          <!-- 连续滚动多页画布 -->
+          <div id="canvas-wrap" class="canvas-wrap">
+            <div id="pages-container" class="pages-container"></div>
+          </div>
+
+          <!-- 右侧纯文本抽屉 -->
+          <aside id="text-drawer" class="side-drawer right-drawer hidden">
+            <div class="drawer-header">
+              <span>第 <span id="text-page-no">1</span> 页提取文本</span>
+              <div class="drawer-actions">
+                <button id="btn-copy-text" class="text-btn">复制</button>
+                <button id="btn-close-text" class="icon-btn">✕</button>
+              </div>
+            </div>
+            <pre id="page-text-content" class="page-text-content"></pre>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
