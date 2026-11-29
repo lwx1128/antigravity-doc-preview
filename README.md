@@ -41,7 +41,7 @@ pip install pymupdf
 
 ### 2. 克隆到 Google Antigravity 插件目录
 ```powershell
-git clone <你的仓库地址> "$env:USERPROFILE\.gemini\config\plugins\doc-preview"
+git clone https://github.com/lwx1128/antigravity-doc-preview.git "$env:USERPROFILE\.gemini\config\plugins\doc-preview"
 ```
 
 克隆完成后，Google Antigravity 会自动发现并启用 `doc-preview` 插件（无需手动修改 `config.json`）。如未立即出现，可在 Antigravity 设置的 **MCP Servers / 自定义扩展** 中刷新一次即可。
