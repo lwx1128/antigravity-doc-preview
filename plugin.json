@@ -1,0 +1,12 @@
+{
+  "name": "doc-preview",
+  "displayName": "文档预览器",
+  "description": "在右侧工具栏和左侧边栏直接预览本地 Word (.docx/.doc)、PDF (.pdf) 与 PowerPoint (.pptx/.ppt) 文档，支持高保真逐页渲染、缩放、目录浏览、文件选择与 AI 页面上下文联动。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "在右侧面板预览当前目录里的 Word 或 PDF 文档",
+    "打开文档预览器并浏览本地的 PPT 和实验报告",
+    "帮我预览刚才生成的文档并检查排版细节"
+  ]
+}
